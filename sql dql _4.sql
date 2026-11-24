@@ -1,0 +1,54 @@
+SHOW DATABASES;
+USE BANKINGDB;
+SELECT * FROM Customers;
+SELECT FIRSTNAME,LASTNAME,EMAIL,PHONE
+FROM CUSTOMERS;
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings';
+
+SELECT *
+FROM Accounts
+WHERE Balance > 25000;
+
+SELECT *
+FROM Transactions
+WHERE Amount BETWEEN 5000 AND 20000;
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,103);
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'R%';
+
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT * FROM ACCOUNTS
+ORDER BY BALANCE DESC;
+
+SELECT DISTINCT ACCOUNTTYPE FROM ACCOUNTS;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT * FROM TRANSACTIONS LIMIT 7 OFFSET 3;
+
+SELECT * FROM CUSTOMERS WHERE PHONE IS NULL;
+
+SELECT * FROM CUSTOMERS WHERE EMAIL IS NOT NULL;
+use bankingdb;
+SELECT AccountID,
+       Balance,
+       CASE
+           WHEN Balance >= 50000 THEN 'Premium Account'
+           WHEN Balance >= 25000 THEN 'Standard Account'
+           ELSE 'Basic Account'
+       END AS AccountCategory
+FROM Accounts;
